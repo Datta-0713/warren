@@ -1,0 +1,157 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": {
+    "url": "https://wam.studio/"
+  },
+  "capture": {
+    "after_each_step": [
+      "url",
+      "dom",
+      "accessibility",
+      "screenshot"
+    ],
+    "at_end": [
+      "url"
+    ],
+    "events": [
+      "network",
+      "console",
+      "page-errors"
+    ],
+    "network": {
+      "request_body": false,
+      "response_body": true,
+      "header_values": true
+    },
+    "limits": {
+      "max_network_transactions": 1500,
+      "max_network_body_bytes": 1500000,
+      "max_network_body_allocation_bytes": 4000000,
+      "max_total_event_allocation_bytes": 134217728,
+      "max_event_allocation_bytes": 8388608
+    }
+  },
+  "actions": [
+    {
+      "step_id": "home-intro-done",
+      "action": "wait_for_timeout",
+      "duration_ms": 10000
+    },
+    {
+      "step_id": "work",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/work"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "work-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 2500
+    },
+    {
+      "step_id": "project",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/work/heke-rua-archives-new-zealand"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "project-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 3000
+    },
+    {
+      "step_id": "news",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/news"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "news-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 2500
+    },
+    {
+      "step_id": "article",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/news/one-new-zealand-stadium-at-te-kaha-opens"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "article-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 3000
+    },
+    {
+      "step_id": "practice",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/practice"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "practice-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 2500
+    },
+    {
+      "step_id": "people",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/people"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "people-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 2500
+    },
+    {
+      "step_id": "careers",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/careers"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "careers-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 2500
+    },
+    {
+      "step_id": "contact",
+      "action": "goto",
+      "destination": {
+        "url": "https://wam.studio/contact"
+      },
+      "timeout_ms": 40000,
+      "wait_until": "load"
+    },
+    {
+      "step_id": "contact-settled",
+      "action": "wait_for_timeout",
+      "duration_ms": 2500
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "env",
+    "type": "deploy_env",
+    "env_id": "wam-studio",
+    "sandbox_type": "local"
+  },
+  {
+    "id": "serve",
+    "type": "env_outcome_verifier",
+    "env_id": "wam-studio",
+    "file_artifact_id": "check_wam-studio",
+    "verifier_id": "serve"
+  }
+]

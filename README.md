@@ -5,9 +5,10 @@ Two things live in this repo, side by side, for review:
 | Folder | What it is |
 | --- | --- |
 | [`reference/`](reference/) | A **local clone of the reference site**, [wam.studio](https://wam.studio/) (Warren & Mahoney, architecture), captured page-by-page on 23 December 2026 so the real site can be studied offline and compared with ours. **Code, markup, styles and fonts only — photography and film are not in this repo** (see below). |
+| [`reference/rea-agent-env/`](reference/rea-agent-env/) | A **REA recording** of the live reference site: 8 pages recorded in real Chrome with DOM, accessibility tree, screenshots and 1,192 network events (evidence ~20 MB), packaged as an AgentEnv bundle. Not a website — the structured "how the original actually behaves" evidence for a reviewer. |
 | [`morrow/`](morrow/) | **Morrow Architects** — our own concept site built from studying the reference: a fictional people-first architecture practice with studios in Bengaluru and Hyderabad. Next.js 16 App Router, React 19, TypeScript (strict), CSS Modules, GSAP + Lenis. |
 
-Repo weight: about 36 MB (1,000 files). The reference's full media library (50 project films = 812 MB, ~2,080 photos = 281 MB) is **deliberately excluded** — see "Why the media is not here".
+Repo weight: about 56 MB (1,000 files): ~36 MB for the browsable clone + Morrow, ~20 MB for the REA recording. The reference's full media library (50 project films = 812 MB, ~2,080 photos = 281 MB) is **deliberately excluded** — see "Why the media is not here".
 
 ## Reference clone (`reference/`)
 
@@ -28,6 +29,29 @@ No install, Node 20+. If port 3000 is taken, pass another port.
 - `reference/site/favicon/`, `*.svg` — icons and cursor SVGs.
 - `reference/serve.mjs` — tiny static server (Range support, MIME map); unknown paths return a "Not in the local mirror yet" page linking to the live URL.
 - `reference/capture.mjs` — the Playwright crawler used to take the capture (provenance only; not needed to view).
+- `reference/rea-agent-env/` — the **REA recording** of the live site (see "REA recording" below).
+
+### REA recording (`reference/rea-agent-env/`)
+
+A second, independent capture of the live site made with REA (Reverse Engineer Anything), the reverse-engineering toolkit, instead of the crawler. It is what to read when the question is *"how does the original actually behave"* rather than *"what does its markup look like"*.
+
+| | |
+| --- | --- |
+| Command | `rea capture-browser-scenario scenario.json --evidence_output rea-wam-site.evidence.json --detail complete`, then `rea environment-build <record> . --name wam-studio` (`rea-agents@7.1.0`) |
+| Pages recorded | 8 templates: `/`, `/work`, `/work/heke-rua-archives-new-zealand`, `/news`, `/news/one-new-zealand-stadium-at-te-kaha-opens`, `/practice`, `/people`, `/careers`, `/contact` |
+| Steps | 18 (17 actions; a settle wait after each `goto`), every one `completed` |
+| Per step | sanitised URL, full DOM (~57–259 KB), accessibility tree, viewport screenshot (PNG) |
+| Events | 1,192 retained — 241 requests, 238 responses, 468 network-content entries, 232 request-finished, 7 failed, 6 console; **166 response bodies (~12 MB)**; 100 low-value events dropped to fit the allocation budget (`completeness: incomplete`, section `events`) |
+| Bundle | `envs/wam-studio/evidence.json` (~20 MB, the recording), `manifest.json`, `Dockerfile`, `env.toml`, `artifacts/…/verify.py`, `tasks/smoke.json`, plus `scenario.json` and `NOTES.md` |
+| Run | `agent-env run .` (needs Docker) or `rea environment-serve …/manifest.json --evidence …/evidence.json [--replay-only]` |
+
+**Honest caveats**
+
+- The recording is a *sample* of 8 routes out of 280 — one per template — not the whole site. The browsable clone in `reference/site/` covers all 280.
+- wam.studio is a static Astro site with no same-origin JSON API, so the MCP tool surface REA derives is minimal: 1 tool, and it is Cloudflare's own `/cdn-cgi/challenge-platform/…/precursor` POST (71 other-origin requests such as Vimeo player/CDN are excluded). 0 of the 1 tools are served from state; the server answers by replay. **Treat `evidence.json` as the deliverable, not the env's tool list.**
+- One opaque random Vimeo player-analytics `session-id` value was replaced with `redacted-vimeo-player-session` (8 occurrences) before publishing; nothing secret is in the recording. REA's build warning about "credential-like names" referred to those beacons and the standard `access-control-allow-credentials` header.
+- On the capture machine REA exited with code 1 and a Windows `Reparse path component` self-test message after writing its output; the evidence file is complete (all 18 steps `completed`, all artifacts `captured`).
+- Same rights as `reference/site/`: recorded content is Warren & Mahoney's; review only, do not republish.
 
 **What is not in the repo:** `reference/site/strapi/uploads/` — the reference's own photography and films (50 mp4 project videos, ~2,080 image files in several sizes). Pages in the clone still point at `/strapi/uploads/...`, so without that folder images and videos show as broken locally. On the machine where the study was done the full clone (pages + media, ~1.1 GB) still runs at `http://localhost:3000/`; `capture.mjs` documents how it was taken.
 
@@ -91,7 +115,7 @@ Deliberate differences are listed in `morrow/README.md` ("Deviations from the re
 
 The first push attempt included the reference's full media library and the pack was ~1.1 GB, which timed out against GitHub's push limit and is useless for a code review. Images and video cannot be read by a review model anyway, so this repo keeps only what can be reviewed: markup, styles, scripts, fonts, the reference's page structure, and all of Morrow.
 
-The trace of how the full mirror was taken — crawl in real Chrome through Cloudflare, in-page `fetch` for range-served videos, URL rewriting, Cloudflare script stripping — is in `reference/capture.mjs` and summarised above.
+The trace of how the full mirror was taken — crawl in real Chrome through Cloudflare, in-page `fetch` for range-served videos, URL rewriting, Cloudflare script stripping — is in `reference/capture.mjs` and summarised above. A second capture of the live site made with **REA** (recorded DOM, accessibility, screenshots and network for 8 pages, packaged as an AgentEnv bundle) is in `reference/rea-agent-env/`.
 
 ## What we want from the review
 
@@ -99,7 +123,7 @@ Context: Morrow is a portfolio piece built by studying the reference. We want a 
 
 Suggested review focus:
 
-1. **Fidelity of the experience vs the reference** — compare `reference/site/index.html` (+ bundles and the home `<style>`), the opening panel (`reference/site/acknowledgement/index.html`) and the scroll behaviour with `morrow/app/page.tsx`, `morrow/components/` (hero, opening panel `RevealController`, snake features) and the notes in `morrow/STUDY.md`.
+1. **Fidelity of the experience vs the reference** — compare `reference/site/index.html` (+ bundles and the home `<style>`), the opening panel (`reference/site/acknowledgement/index.html`) and the scroll behaviour with `morrow/app/page.tsx`, `morrow/components/` (hero, opening panel `RevealController`, snake features) and the notes in `morrow/STUDY.md`. For runtime facts — the DOM *after* scripts ran, the accessibility tree, what each page requests and the response bodies (CSS/JS/JSON from `_astro/`, Strapi content) — use the REA recording in `reference/rea-agent-env/envs/wam-studio/evidence.json` (the live site is also still reachable at `https://wam.studio/`).
 2. **Code architecture** — App Router server/client split, where `"use client"` is used and why, data modules in `lib/data/`, component boundaries, CSS Modules organisation (`*.module.css`), duplication or dead code, TypeScript strictness.
 3. **Design system** — palette and contrast (`morrow/DESIGN.md` section 2), type scale, spacing, the bar-grid artwork system (`BarWeave`), consistency across inner pages.
 4. **Accessibility & resilience** — no-JS fallback, `prefers-reduced-motion`, focus management in menu overlay / subscribe dialog, keyboard operation of rails and slider, heading order, alt text.
