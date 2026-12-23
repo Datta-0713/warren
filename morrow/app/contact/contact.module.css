@@ -1,0 +1,221 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 48px;
+  padding-top: clamp(36px, 5vw, 80px);
+  padding-bottom: clamp(28px, 4vw, 56px);
+}
+
+.introText {
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 36em;
+}
+
+/* ---------- studios ---------- */
+
+.studios {
+  padding-bottom: clamp(40px, 5.5vw, 88px);
+}
+
+.studioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px clamp(24px, 3vw, 48px);
+}
+
+.studio {
+  padding-top: 22px;
+  border-top: 2px solid var(--ink);
+  min-width: 0;
+}
+
+.studioHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 16px;
+}
+
+.city {
+  line-height: 1;
+}
+
+.since {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.addr {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactList li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ink-14);
+  font-size: 0.9375rem;
+}
+
+.clabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contactList :global(.link) {
+  justify-self: start;
+  word-break: break-word;
+  text-align: left;
+}
+
+/* ---------- enquiries ---------- */
+
+.enquiries {
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: clamp(36px, 5vw, 72px);
+  border-top: 1px solid var(--ink-14);
+}
+
+.enquiries h2 {
+  margin-bottom: clamp(20px, 2.6vw, 36px);
+}
+
+.enqList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 clamp(24px, 3vw, 48px);
+}
+
+.enq {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--ink-14);
+  min-width: 0;
+}
+
+.enqLabel {
+  color: var(--ink);
+}
+
+.enqText {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 30em;
+  margin-bottom: 4px;
+}
+
+.enq :global(.arrowLink) {
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+  overflow-wrap: anywhere;
+}
+
+.enqNote {
+  margin-top: 22px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ---------- follow ---------- */
+
+.follow {
+  padding-top: clamp(32px, 4.5vw, 64px);
+  padding-bottom: clamp(56px, 8vw, 120px);
+  border-top: 1px solid var(--ink-14);
+}
+
+.follow h2 {
+  margin-bottom: clamp(16px, 2.2vw, 28px);
+}
+
+.followList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.followLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: color 0.25s var(--ease-std);
+}
+
+.followLink:hover {
+  color: var(--monsoon);
+}
+
+.followIcon {
+  display: inline-flex;
+  color: var(--laterite);
+}
+
+.followArrow {
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: opacity 0.3s var(--ease-std), transform 0.4s var(--ease-out);
+}
+
+.followLink:hover .followArrow,
+.followLink:focus-visible .followArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.conceptNote {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 46em;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink-14);
+}
+
+@media (min-width: 700px) {
+  .intro {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: end;
+  }
+
+  .studioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .enqList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

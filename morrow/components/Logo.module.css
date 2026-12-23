@@ -1,0 +1,49 @@
+.mark {
+  flex: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  line-height: 1;
+  /* 12 px block padding gives the header link a 44 px tap target */
+  padding: 12px 4px 12px 0;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sub {
+  display: none;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  padding-left: 12px;
+  border-left: 1px solid var(--ink-14);
+  line-height: 1.2;
+}
+
+.logoPaper {
+  color: var(--paper);
+}
+
+.logoPaper .sub {
+  color: var(--paper-72);
+  border-left-color: var(--paper-24);
+}
+
+@media (min-width: 900px) {
+  .sub {
+    display: inline-block;
+  }
+}

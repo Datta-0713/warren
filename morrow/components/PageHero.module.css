@@ -1,0 +1,40 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(14px, 2.4vw, 34px));
+  background: var(--panel, var(--paper));
+  color: var(--panel-ink, var(--ink));
+  overflow: hidden;
+}
+
+.head {
+  margin-bottom: clamp(20px, 2.8vw, 42px);
+}
+
+.title {
+  font-size: clamp(2.25rem, 0.85rem + 5.6vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.l1,
+.l2 {
+  display: block;
+}
+
+.l1 {
+  color: var(--panel-ink, var(--ink));
+}
+
+.l2 {
+  color: var(--panel-line2, var(--grey-line));
+}
+
+.weaveWrap {
+  padding-inline: var(--gutter);
+  padding-bottom: clamp(28px, 5vw, 76px);
+}
+
+.weave {
+  width: 100%;
+  height: clamp(250px, 43vw, 660px);
+}

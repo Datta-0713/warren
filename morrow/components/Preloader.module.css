@@ -1,0 +1,109 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: flex;
+  flex-direction: column;
+  background: var(--blue);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.maskSvg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.top {
+  padding-top: clamp(18px, 3.6vh, 42px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.heading {
+  margin-top: clamp(22px, 7vh, 76px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 1.05rem + 2.8vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.para {
+  margin-top: clamp(12px, 1.8vh, 22px);
+  max-width: 34em;
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Artwork: the hero's own "M" shape cut out of the blue sheet. The clip plays
+   inside those bars (masked by the rects of heroMaskRects); a blue tint over
+   the same shape dims it at first and then clears. */
+.artWrap {
+  margin-top: auto;
+  padding: clamp(18px, 4vh, 48px) var(--gutter) 0;
+  height: clamp(280px, 62vh, 620px);
+  display: flex;
+}
+
+.art {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.stage,
+.tint {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url(#morrowHeroMaskM);
+  mask: url(#morrowHeroMaskM);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0c5d8f;
+}
+
+.tint {
+  background: #0d5b8c;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .stage,
+  .tint {
+    -webkit-mask: url(#morrowHeroMaskD);
+    mask: url(#morrowHeroMaskD);
+  }
+}

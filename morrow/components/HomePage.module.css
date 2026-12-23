@@ -1,0 +1,125 @@
+/* ---------- Hero: artwork first, statement underneath ---------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  background: var(--paper);
+}
+
+.heroArt {
+  height: clamp(300px, 73vh, 760px);
+  padding-inline: var(--gutter);
+}
+
+.heroWeave {
+  width: 100%;
+  height: 100%;
+}
+
+.heroCopy {
+  padding-top: clamp(18px, 2.6vw, 36px);
+  padding-bottom: clamp(20px, 3vw, 44px);
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 0.9rem + 5.3vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ---------- Partnership statements ---------- */
+
+.pair {
+  padding-block: clamp(48px, 8vw, 128px);
+}
+
+.pairGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.pairWeave {
+  position: relative;
+  height: clamp(200px, 46vw, 320px);
+  overflow: hidden;
+}
+
+.pairWeaveInner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pairMain {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(52px, 8vw, 120px);
+}
+
+.pairItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pairText {
+  max-width: 30em;
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- Accolade ---------- */
+
+.accolade {
+  padding-block: clamp(48px, 7vw, 112px) clamp(64px, 9vw, 140px);
+  border-top: 1px solid var(--ink-14);
+}
+
+.accoladeInner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: none;
+}
+
+.accoladeText {
+  max-width: 24em;
+  color: var(--ink);
+}
+
+.accoladeMeta {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .pairGrid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 140px);
+  }
+
+  .pairWeave {
+    height: clamp(320px, 33vw, 460px);
+    align-self: start;
+  }
+
+  .accoladeInner {
+    align-items: flex-end;
+    text-align: right;
+  }
+}

@@ -1,0 +1,123 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header-h);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.55s var(--ease-std) 0.12s, visibility 0s linear 0.7s;
+}
+
+.sheetOpen {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.8s var(--ease-out) 0s, visibility 0s linear 0s;
+}
+
+.sheet:focus {
+  outline: none;
+}
+
+/* ---------- links ---------- */
+
+.navWrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav {
+  width: 100%;
+  padding-top: clamp(14px, 4vh, 44px);
+  padding-bottom: clamp(20px, 5vh, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 4vh, 44px);
+}
+
+.bigList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bigList li,
+.smallList li {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.3s var(--ease-std) 0s, transform 0.35s var(--ease-out) 0s;
+}
+
+.sheetOpen .bigList li,
+.sheetOpen .smallList li {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s var(--ease-std) calc(180ms + var(--i) * 60ms), transform 0.7s var(--ease-out) calc(180ms + var(--i) * 60ms);
+}
+
+.bigLink {
+  display: inline-block;
+  padding: 0.02em 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.25rem, 1rem + 7.5vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transition: color 0.25s var(--ease-std);
+}
+
+.smallList {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(18px, 2.8vw, 44px);
+  row-gap: 6px;
+}
+
+.smallLink {
+  display: inline-block;
+  padding: 2px 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 0.72rem + 1.25vw, 2.0625rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.25s var(--ease-std);
+}
+
+.bigLink:hover,
+.bigLink:focus-visible,
+.smallLink:hover,
+.smallLink:focus-visible {
+  color: var(--muted);
+}
+
+/* ---------- artwork: rises to fill the lower part of the sheet ---------- */
+
+.art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(170px, 26vh, 320px);
+  background: var(--panel, var(--paper));
+  overflow: hidden;
+  transition: background-color 0.5s var(--ease-std);
+}
+
+.artWeave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    width: 56%;
+  }
+}
